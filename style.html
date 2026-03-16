@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>jQuery Style Manipulation</title>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<style>
+.highlight{
+background-color: yellow;
+color: red;
+}
+
+.darkTheme{
+background-color: black;
+color: white;
+}
+</style>
+
+<script>
+$(document).ready(function(){
+
+// Change color using css()
+$("#colorBtn").click(function(){
+$("#text").css("color","blue");
+});
+
+// Add highlight class
+$("#addBtn").click(function(){
+$("#text").addClass("highlight");
+});
+
+// Remove highlight class
+$("#removeBtn").click(function(){
+$("#text").removeClass("highlight");
+});
+
+// Toggle theme
+$("#toggleBtn").click(function(){
+$("body").toggleClass("darkTheme");
+});
+
+// Check if class exists
+$("#checkBtn").click(function(){
+if($("#text").hasClass("highlight")){
+alert("Highlight class is applied");
+}
+else{
+alert("Highlight class is not applied");
+}
+});
+
+});
+</script>
+
+</head>
+
+<body>
+
+<h2 id="text">jQuery Style Manipulation Example</h2>
+
+<button id="colorBtn">Change Color</button>
+<button id="addBtn">Add Highlight</button>
+<button id="removeBtn">Remove Highlight</button>
+<button id="toggleBtn">Toggle Theme</button>
+<button id="checkBtn">Check Highlight</button>
+
+</body>
+</html>

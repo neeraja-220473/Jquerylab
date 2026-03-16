@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>jQuery Methods Demo</title>
+
+<script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+
+<script>
+$(document).ready(function(){
+
+// Change Image Source using attr()
+$("#changeImg").click(function(){
+$("#myImage").attr("src","IMAGE1.jpg");
+});
+
+// Remove attribute using removeAttr()
+$("#removeBtn").click(function(){
+$("#myImage").removeAttr("width");
+});
+
+// Enable checkbox using prop()
+$("#enableCheck").click(function(){
+$("#check1").prop("disabled",false);
+});
+
+// Disable checkbox using prop()
+$("#disableCheck").click(function(){
+$("#check1").prop("disabled",true);
+});
+
+// Retrieve input value using val()
+$("#showValue").click(function(){
+var name = $("#username").val();
+alert("Entered Name: " + name);
+});
+
+});
+</script>
+
+</head>
+
+<body>
+
+<h2>Change Image Source</h2>
+<img id="myImage" src="IMAGE1.jpg" width="200"><br><br>
+<button id="changeImg">Change Image</button>
+<button id="removeBtn">Remove Width</button>
+
+<h2>Enable / Disable Checkbox</h2>
+<input type="checkbox" id="check1" disabled> Accept Terms <br><br>
+<button id="enableCheck">Enable Checkbox</button>
+<button id="disableCheck">Disable Checkbox</button>
+
+<h2>Retrieve Input Value</h2>
+<input type="text" id="username" placeholder="Enter your name">
+<button id="showValue">Show Value</button>
+
+</body>
+</html>

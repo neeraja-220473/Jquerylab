@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>jQuery Effects</title>
+
+<script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+
+<style>
+#box{
+width:150px;
+height:150px;
+background-color:skyblue;
+position:relative;
+margin-top:20px;
+}
+</style>
+
+<script>
+$(document).ready(function(){
+
+// Basic Effects
+$("#showBtn").click(function(){
+$("#box").show();
+});
+
+$("#hideBtn").click(function(){
+$("#box").hide();
+});
+
+$("#toggleBtn").click(function(){
+$("#box").toggle();
+});
+
+// Fade Effects
+$("#fadeInBtn").click(function(){
+$("#box").fadeIn();
+});
+
+$("#fadeOutBtn").click(function(){
+$("#box").fadeOut();
+});
+
+$("#fadeToggleBtn").click(function(){
+$("#box").fadeToggle();
+});
+
+$("#fadeToBtn").click(function(){
+$("#box").fadeTo(1000,0.3);
+});
+
+// Sliding Effects
+$("#slideDownBtn").click(function(){
+$("#panel").slideDown();
+});
+
+$("#slideUpBtn").click(function(){
+$("#panel").slideUp();
+});
+
+$("#slideToggleBtn").click(function(){
+$("#panel").slideToggle();
+});
+
+// Custom Animation
+$("#animateBtn").click(function(){
+$("#box").animate({
+left:'250px',
+opacity:'0.5',
+height:'200px',
+width:'200px'
+});
+});
+
+});
+</script>
+
+</head>
+
+<body>
+
+<h2>Basic Effects</h2>
+<button id="showBtn">Show</button>
+<button id="hideBtn">Hide</button>
+<button id="toggleBtn">Toggle</button>
+
+<h2>Fade Effects</h2>
+<button id="fadeInBtn">Fade In</button>
+<button id="fadeOutBtn">Fade Out</button>
+<button id="fadeToggleBtn">Fade Toggle</button>
+<button id="fadeToBtn">Fade To</button>
+
+<h2>Sliding Effects</h2>
+<button id="slideDownBtn">Slide Down</button>
+<button id="slideUpBtn">Slide Up</button>
+<button id="slideToggleBtn">Slide Toggle</button>
+
+<div id="panel" style="display:none;background:lightgray;padding:10px;margin-top:10px;">
+Sliding Panel Content
+</div>
+
+<h2>Custom Animation</h2>
+<button id="animateBtn">Animate Box</button>
+
+<div id="box"></div>
+
+</body>
+</html>

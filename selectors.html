@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>jQuery Selectors Demo</title>
+
+<script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+
+<script>
+$(document).ready(function(){
+
+// Basic Selectors
+$("p").css("color","blue");           
+$("#title").css("background","yellow"); 
+$(".item").css("border","2px solid red"); 
+$("h1,p").css("font-family","Arial");  
+
+// Hierarchy Selectors
+$("div p").css("background","#e6ffe6");      
+$("ul > li").css("color","green");           
+$("h2 + p").css("font-weight","bold");      
+$("h2 ~ span").css("color","purple");       
+
+// Filter Selectors
+$("li:first").css("background","pink");
+$("li:last").css("background","lightblue");
+$("li:eq(2)").css("color","red");
+$("li:even").css("font-style","italic");
+$("li:odd").css("font-weight","bold");
+$("p:not(.special)").css("border","1px dashed black");
+
+// Attribute Selectors
+$("[type]").css("background","#ffffcc");
+$("[type=text]").css("border","2px solid green");
+$("[name^=user]").css("background","#ffdddd");
+$("[name$=name]").css("border","2px solid blue");
+$("[name*=pass]").css("background","#ddffdd");
+
+});
+</script>
+
+</head>
+
+<body>
+
+<h1 id="title">jQuery Selectors Example</h1>
+
+<h2>Paragraph Section</h2>
+
+<div>
+<p>This is paragraph 1</p>
+<p class="special">This is special paragraph</p>
+<p>This is paragraph 3</p>
+</div>
+
+<span>Sibling span 1</span>
+<span>Sibling span 2</span>
+
+<h2>List Section</h2>
+
+<ul>
+<li class="item">Item 1</li>
+<li class="item">Item 2</li>
+<li class="item">Item 3</li>
+<li class="item">Item 4</li>
+<li class="item">Item 5</li>
+</ul>
+
+<h2>Form Section</h2>
+
+<form>
+<input type="text" name="username" placeholder="Username"><br><br>
+<input type="password" name="userpass" placeholder="Password"><br><br>
+<input type="email" name="emailname" placeholder="Email"><br><br>
+</form>
+
+</body>
+</html>

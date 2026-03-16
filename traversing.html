@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>jQuery DOM Traversing</title>
+
+<script src=https://code.jquery.com/jquery-4.0.0.min.js></script>
+
+<script>
+$(document).ready(function(){
+
+// Parent Traversal
+$("#parentBtn").click(function(){
+$("#child").parent().css("border","2px solid red");
+});
+
+$("#parentsBtn").click(function(){
+$("#child").parents().css("border","2px solid blue");
+});
+
+$("#parentsUntilBtn").click(function(){
+$("#child").parentsUntil("body").css("background","lightyellow");
+});
+
+// Children Traversal
+$("#childrenBtn").click(function(){
+$("#box").children().css("color","green");
+});
+
+$("#findBtn").click(function(){
+$("#box").find("span").css("color","purple");
+});
+
+// Sibling Traversal
+$("#siblingsBtn").click(function(){
+$("#item2").siblings().css("background","lightblue");
+});
+
+$("#nextBtn").click(function(){
+$("#item2").next().css("color","red");
+});
+
+$("#nextAllBtn").click(function(){
+$("#item2").nextAll().css("color","orange");
+});
+
+$("#prevBtn").click(function(){
+$("#item2").prev().css("color","brown");
+});
+
+$("#prevAllBtn").click(function(){
+$("#item2").prevAll().css("color","pink");
+});
+
+// Filtering Methods
+$("#firstBtn").click(function(){
+$("li").first().css("background","yellow");
+});
+
+$("#lastBtn").click(function(){
+$("li").last().css("background","lightgreen");
+});
+
+$("#eqBtn").click(function(){
+$("li").eq(2).css("background","orange");
+});
+
+$("#filterBtn").click(function(){
+$("li").filter(".special").css("font-weight","bold");
+});
+
+$("#notBtn").click(function(){
+$("li").not(".special").css("color","gray");
+});
+
+});
+</script>
+
+</head>
+
+<body>
+
+<h2>Parent Traversal</h2>
+<div id="box">
+<p id="child">Child Paragraph</p>
+<span>Inside Span</span>
+</div>
+
+<button id="parentBtn">parent()</button>
+<button id="parentsBtn">parents()</button>
+<button id="parentsUntilBtn">parentsUntil()</button>
+
+<hr>
+
+<h2>Children Traversal</h2>
+<button id="childrenBtn">children()</button>
+<button id="findBtn">find()</button>
+
+<hr>
+
+<h2>Sibling Traversal</h2>
+<ul>
+<li id="item1">Item 1</li>
+<li id="item2">Item 2</li>
+<li id="item3">Item 3</li>
+<li id="item4">Item 4</li>
+</ul>
+
+<button id="siblingsBtn">siblings()</button>
+<button id="nextBtn">next()</button>
+<button id="nextAllBtn">nextAll()</button>
+<button id="prevBtn">prev()</button>
+<button id="prevAllBtn">prevAll()</button>
+
+<hr>
+
+<h2>Filtering Methods</h2>
+
+<ul>
+<li>Apple</li>
+<li class="special">Mango</li>
+<li>Banana</li>
+<li class="special">Orange</li>
+<li>Grapes</li>
+</ul>
+
+<button id="firstBtn">first()</button>
+<button id="lastBtn">last()</button>
+<button id="eqBtn">eq()</button>
+<button id="filterBtn">filter()</button>
+<button id="notBtn">not()</button>
+
+</body>
+</html>

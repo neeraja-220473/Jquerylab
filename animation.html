@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>jQuery Animation Control</title>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<style>
+#box{
+width:100px;
+height:100px;
+background:orange;
+position:relative;
+margin-top:20px;
+}
+</style>
+
+<script>
+$(document).ready(function(){
+
+// Start Animation Sequence
+$("#start").click(function(){
+$("#box")
+.animate({left:'200px'},1000)
+.animate({top:'100px'},1000)
+.animate({left:'0px'},1000)
+.animate({top:'0px'},1000);
+});
+
+// Stop Animation
+$("#stop").click(function(){
+$("#box").stop();
+});
+
+// Finish Animation
+$("#finish").click(function(){
+$("#box").finish();
+});
+
+// Delay Animation
+$("#delay").click(function(){
+$("#box").delay(2000).animate({left:'200px'},1000);
+});
+
+// Queue Animation
+$("#queue").click(function(){
+$("#box").queue(function(next){
+$(this).css("background","red");
+next();
+});
+});
+
+// Dequeue Animation
+$("#dequeue").click(function(){
+$("#box").dequeue();
+});
+
+// Clear Queue
+$("#clear").click(function(){
+$("#box").clearQueue();
+});
+
+});
+</script>
+
+</head>
+
+<body>
+
+<h2>Animation Control Methods</h2>
+
+<button id="start">Start Animation</button>
+<button id="stop">Stop</button>
+<button id="finish">Finish</button>
+<button id="delay">Delay</button>
+<button id="queue">Queue</button>
+<button id="dequeue">Dequeue</button>
+<button id="clear">Clear Queue</button>
+
+<div id="box"></div>
+
+</body>
+</html>
